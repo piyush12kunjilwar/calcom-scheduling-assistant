@@ -1,0 +1,27 @@
+[project]
+name = "calcom-scheduling-assistant"
+version = "0.1.0"
+description = "Chat with your cal.com calendar: book, list, cancel and reschedule in plain English."
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.21.0",
+    "fastapi>=0.168.1",
+    "httpx>=0.29.0",
+    "python-dotenv>=1.2.4",
+    "tzdata>=2026.6",
+    "uvicorn[standard]>=0.57.0",
+]
+
+[project.optional-dependencies]
+claude-code = [
+    "claude-agent-sdk>=0.2.194",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "respx>=0.23.1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

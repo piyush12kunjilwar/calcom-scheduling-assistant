@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scheduling assistant</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="app">
+    <main class="chat">
+      <header class="topbar">
+        <div>
+          <h1>Scheduling assistant</h1>
+          <p id="who" class="muted">Connecting to cal.com…</p>
+        </div>
+        <button id="new-chat" class="ghost" title="Start a new conversation">New chat</button>
+      </header>
+
+      <section id="log" class="log" aria-live="polite">
+        <div class="empty" id="empty">
+          <p class="hello">What should we sort out?</p>
+          <div class="chips" id="chips">
+            <button class="chip">What's on my calendar tomorrow?</button>
+            <button class="chip">Book a 30-min intro with a candidate Thursday afternoon</button>
+            <button class="chip">Move my 3pm to later today</button>
+            <button class="chip">Cancel my next meeting</button>
+          </div>
+        </div>
+      </section>
+
+      <form id="composer" class="composer" autocomplete="off">
+        <textarea id="input" rows="1" placeholder="e.g. book 30 min with Priya (priya@acme.com) Friday morning" required></textarea>
+        <button type="submit" id="send" class="primary">Send</button>
+      </form>
+    </main>
+
+    <aside class="side">
+      <div class="side-head">
+        <h2>Upcoming</h2>
+        <button id="refresh" class="ghost small" title="Refresh">Refresh</button>
+      </div>
+      <ul id="upcoming" class="upcoming"><li class="muted">Loading…</li></ul>
+      <p class="muted tiny">Shows cal.com bookings only.</p>
+    </aside>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
