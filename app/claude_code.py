@@ -38,6 +38,11 @@ if TYPE_CHECKING:
 
 log = logging.getLogger(__name__)
 SERVER_NAME = "calcom"
+ISOLATION_ENV = {
+    "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+    "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1",
+}
 
 
 class ClaudeCodeBackend:
@@ -87,6 +92,8 @@ class ClaudeCodeBackend:
                 effort=self.settings.anthropic_effort,
                 max_turns=self.settings.max_tool_rounds,
                 cwd=self._cwd,
+                # Keep the assistant to its own prompt: no claude.ai connectors, memory or CLAUDE.md.
+                env=ISOLATION_ENV,
             )
             client = ClaudeSDKClient(options=options)
             await client.connect()
